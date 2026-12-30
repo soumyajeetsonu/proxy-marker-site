@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms of Service — Proxy Marker</title>
+  <meta name="description" content="Terms of Service for the Proxy Marker Android application (com.proxymarker.app)." />
+  <style>
+    :root {
+      --bg: #f6f8fc;
+      --surface: #ffffff;
+      --surface-alt: #eef2ff;
+      --border: #dfe5f2;
+      --text: #10172a;
+      --text-muted: #52607a;
+      --primary: #3b5bdb;
+      --warning: #e67700;
+      --shadow: 0 10px 30px rgba(16, 23, 42, 0.06);
+      --radius: 18px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1021;
+        --surface: #131a30;
+        --surface-alt: #1a2442;
+        --border: #253152;
+        --text: #edf2ff;
+        --text-muted: #a3b1d1;
+        --primary: #91a7ff;
+        --warning: #ffd43b;
+        --shadow: 0 12px 34px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      width: min(860px, 92%);
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 1.15rem;
+    }
+
+    .brand:hover {
+      text-decoration: none;
+    }
+
+    .logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #3b5bdb, #0ca678);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 1.1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+    }
+
+    .nav-links a.active,
+    .nav-links a:hover {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    main {
+      padding: 44px 0 24px;
+    }
+
+    .doc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: clamp(24px, 5vw, 44px);
+      box-shadow: var(--shadow);
+    }
+
+    h1 {
+      font-size: clamp(1.85rem, 3.5vw, 2.4rem);
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .updated {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 24px;
+    }
+
+    .notice-box {
+      background: var(--surface-alt);
+      border-left: 4px solid var(--warning);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 28px;
+      font-size: 0.96rem;
+    }
+
+    h2 {
+      font-size: 1.28rem;
+      margin: 28px 0 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    p {
+      margin-bottom: 12px;
+    }
+
+    ul {
+      margin: 8px 0 16px 22px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86em;
+      background: var(--surface-alt);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding: 28px 0 40px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <span class="logo" aria-hidden="true">🎓</span>
+        <span>Proxy Marker</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a class="active" href="terms.html">Terms of Service</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="doc">
+      <h1>Terms of Service</h1>
+      <p class="updated">
+        <strong>Effective Date:</strong> December 30, 2026 &bull;
+        <strong>App:</strong> Proxy Marker (<code>com.proxymarker.app</code>) &bull;
+        <strong>Developer:</strong> soumyajeetsonu
+      </p>
+
+      <div class="notice-box">
+        <strong>Important Notice:</strong> Proxy Marker is a personal attendance-tracking aid.
+        Calculated percentages, safe-skip counts, recovery estimates, alerts, and "What-If"
+        simulations are for informational purposes only and do not replace your college or
+        university's official attendance records.
+      </div>
+
+      <h2>1. Acceptance of Terms</h2>
+      <p>
+        By downloading, installing, or using the <strong>Proxy Marker</strong> Android application
+        (<code>com.proxymarker.app</code>), you agree to be bound by these Terms of Service and our
+        <a href="privacy.html">Privacy Policy</a>. If you do not agree with these terms, please do
+        not use the application.
+      </p>
+
+      <h2>2. Description of the Service</h2>
+      <p>
+        Proxy Marker is an Android utility for undergraduate students to track course attendance,
+        view graphical statistics (gauges, bar charts, cumulative trend lines, and donut charts),
+        simulate future attendance outcomes, receive threshold depletion alerts and optional daily
+        check-in reminders, and optionally back up their database to their own Google Drive App
+        Data folder.
+      </p>
+
+      <h2>3. Informational Accuracy &amp; Academic Responsibility</h2>
+      <ul>
+        <li>
+          Attendance percentages, safe-skip calculations, recovery class counts, and What-If
+          projections depend entirely on the data, baselines, and threshold rules you enter.
+        </li>
+        <li>
+          Always verify your official attendance standing with your course instructors or
+          institution's official portal before missing classes.
+        </li>
+        <li>
+          You are solely responsible for academic outcomes, attendance eligibility, and complying
+          with your institution's attendance policies (Proxy Marker does not encourage or
+          facilitate fraudulent attendance marking).
+        </li>
+      </ul>
+
+      <h2>4. Guest Mode &amp; Optional Google Drive Backup</h2>
+      <ul>
+        <li>
+          <strong>Guest Mode:</strong> Stores data strictly on your device. If you clear app
+          storage, lose your device, or uninstall Proxy Marker without backing up, local data may
+          be permanently lost.
+        </li>
+        <li>
+          <strong>Google Sign-In &amp; Drive Backup:</strong> Optional cloud backup stores a JSON
+          snapshot inside your personal Google Drive App Data folder. You are responsible for
+          maintaining access to and securing your Google account, as well as complying with
+          Google's applicable Terms of Service.
+        </li>
+        <li>
+          <strong>Network &amp; Scheduled Backups:</strong> Automated backups (Daily, Weekly, or
+          Monthly) and notifications depend on Android OS background execution policies, battery
+          optimization settings, and network connectivity.
+        </li>
+      </ul>
+
+      <h2>5. Acceptable Use</h2>
+      <p>You agree not to:</p>
+      <ul>
+        <li>Use Proxy Marker for any unlawful, fraudulent, or harmful purpose.</li>
+        <li>Attempt to bypass, abuse, or interfere with Google Play Services or Google Drive APIs accessed by the app.</li>
+        <li>Redistribute modified versions of the application in a way that misrepresents the developer or violates third-party rights.</li>
+      </ul>
+
+      <h2>6. Intellectual Property</h2>
+      <p>
+        Proxy Marker, including its source code, visual design, custom chart components, and
+        branding, is the property of <strong>soumyajeetsonu</strong> unless otherwise noted.
+        Android, Google Play Services, Google Sign-In, and Google Drive are trademarks of Google
+        LLC.
+      </p>
+
+      <h2>7. Disclaimer of Warranties</h2>
+      <p>
+        Proxy Marker is provided on an <strong>"AS IS"</strong> and <strong>"AS AVAILABLE"</strong>
+        basis, without warranties of any kind, express or implied, including but not limited to
+        accuracy, reliability, uninterrupted availability, notification delivery timeliness, or
+        fitness for a particular purpose.
+      </p>
+
+      <h2>8. Limitation of Liability</h2>
+      <p>
+        To the maximum extent permitted by applicable law, the developer shall not be liable for
+        any indirect, incidental, special, consequential, or academic damages—including missed
+        attendance requirements, debarment, delayed notifications, or loss of local or backed-up
+        data—arising out of your use of or inability to use Proxy Marker.
+      </p>
+
+      <h2>9. Termination &amp; Data Removal</h2>
+      <p>
+        You may stop using Proxy Marker at any time by clearing your data in Settings, revoking
+        Google Drive access at
+        <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">myaccount.google.com/permissions</a>,
+        and uninstalling the app from your device.
+      </p>
+
+      <h2>10. Changes to These Terms</h2>
+      <p>
+        We may update these Terms of Service from time to time. Continued use of Proxy Marker after
+        updates are posted on this page constitutes acceptance of the revised terms.
+      </p>
+
+      <h2>11. Contact</h2>
+      <p>For questions or support regarding these Terms of Service:</p>
+      <ul>
+        <li>
+          <strong>Email:</strong>
+          <a href="mailto:codercbr@gmail.com">codercbr@gmail.com</a>
+        </li>
+        <li>
+          <strong>Developer:</strong>
+          <a href="https://github.com/soumyajeetsonu" target="_blank" rel="noopener noreferrer">github.com/soumyajeetsonu</a>
+        </li>
+      </ul>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>&copy; 2026 Proxy Marker &bull; Developed by soumyajeetsonu</span>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

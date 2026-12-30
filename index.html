@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proxy Marker — Undergraduate Attendance Tracker</title>
+  <meta name="description" content="Proxy Marker is an Android attendance tracker for undergraduate students with graphical statistics, depletion alerts, a What-If simulator, and optional private Google Drive App Data backup." />
+  <!-- Paste your Google Search Console verification meta tag below if using HTML tag verification -->
+  <!-- <meta name="google-site-verification" content="YOUR_VERIFICATION_CODE" /> -->
+  <style>
+    :root {
+      --bg: #f6f8fc;
+      --surface: #ffffff;
+      --surface-alt: #eef2ff;
+      --border: #dfe5f2;
+      --text: #10172a;
+      --text-muted: #52607a;
+      --primary: #3b5bdb;
+      --primary-hover: #2f4ac0;
+      --accent: #0ca678;
+      --danger: #e03131;
+      --warning: #e67700;
+      --shadow: 0 10px 30px rgba(16, 23, 42, 0.06);
+      --radius: 18px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1021;
+        --surface: #131a30;
+        --surface-alt: #1a2442;
+        --border: #253152;
+        --text: #edf2ff;
+        --text-muted: #a3b1d1;
+        --primary: #91a7ff;
+        --primary-hover: #bac8ff;
+        --accent: #63e6be;
+        --danger: #ff8787;
+        --warning: #ffd43b;
+        --shadow: 0 12px 34px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      width: min(1040px, 92%);
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 1.15rem;
+    }
+
+    .brand:hover {
+      text-decoration: none;
+    }
+
+    .logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #3b5bdb, #0ca678);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 1.1rem;
+      box-shadow: 0 6px 16px rgba(59, 91, 219, 0.28);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+    }
+
+    .nav-links a.active,
+    .nav-links a:hover {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .hero {
+      padding: 64px 0 40px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-alt);
+      color: var(--primary);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3.25rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto 28px;
+      color: var(--text-muted);
+      font-size: 1.08rem;
+    }
+
+    .cta-row {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.96rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      text-decoration: none;
+      transform: translateY(-1px);
+      border-color: var(--primary);
+    }
+
+    .btn-primary {
+      background: #3b5bdb;
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .btn-primary:hover {
+      background: #2f4ac0;
+      border-color: transparent;
+    }
+
+    .section {
+      padding: 36px 0;
+    }
+
+    .section h2 {
+      font-size: 1.6rem;
+      letter-spacing: -0.015em;
+      margin-bottom: 8px;
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      letter-spacing: 0.02em;
+    }
+
+    .pill-blue {
+      background: rgba(59, 91, 219, 0.14);
+      color: var(--primary);
+    }
+
+    .pill-teal {
+      background: rgba(12, 166, 120, 0.14);
+      color: var(--accent);
+    }
+
+    .pill-amber {
+      background: rgba(230, 119, 0, 0.14);
+      color: var(--warning);
+    }
+
+    .pill-red {
+      background: rgba(224, 49, 49, 0.14);
+      color: var(--danger);
+    }
+
+    .data-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .data-box ul {
+      margin: 14px 0 0 20px;
+      color: var(--text-muted);
+    }
+
+    .data-box li {
+      margin-bottom: 8px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .meta-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.92rem;
+    }
+
+    .meta-item strong {
+      display: block;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    footer {
+      margin-top: 48px;
+      padding: 28px 0 40px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--surface-alt);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <span class="logo" aria-hidden="true">🎓</span>
+        <span>Proxy Marker</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a class="active" href="index.html">Home</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="badge">Android App &bull; <code>com.proxymarker.app</code> &bull; Built with Kotlin &amp; Jetpack Compose</div>
+      <h1>Track every class.<br />Stay above your minimum.</h1>
+      <p>
+        Proxy Marker is a modern Android attendance tracker designed for undergraduate students.
+        Log per-course attendance in one tap, visualize your semester progress with interactive charts,
+        simulate upcoming classes, and receive instant alerts whenever your percentage drops toward
+        or below the obligatory minimum.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#features">Explore Features</a>
+        <a class="btn" href="privacy.html">Privacy Policy</a>
+        <a class="btn" href="terms.html">Terms of Service</a>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <h2>Key Features</h2>
+      <p class="section-subtitle">
+        Everything an undergraduate student needs to manage ongoing semester attendance accurately.
+      </p>
+      <div class="grid">
+        <article class="card">
+          <span class="pill pill-teal">Tracking</span>
+          <h3>Course &amp; One-Tap Attendance</h3>
+          <p>
+            Manage courses with code, name, instructor, credits, weekly schedule days, color tags,
+            custom obligatory thresholds (50%&ndash;95%), and optional mid-semester baselines.
+            Mark <strong>Present</strong>, <strong>Absent</strong>, or <strong>Cancelled</strong>
+            in one tap (cancelled classes are automatically excluded from percentages).
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="pill pill-blue">Analytics</span>
+          <h3>Graphical Statistics</h3>
+          <p>
+            Built with native animated Jetpack Compose Canvas charts: circular gauges with
+            obligatory threshold ticks, a course comparison bar chart with warning bands, a
+            cumulative trend line chart with danger-zone shading, a session distribution donut
+            chart, and a Risk &amp; Recovery Forecast sorted by urgency.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="pill pill-red">Alerts</span>
+          <h3>Real-Time Depletion Alerts</h3>
+          <p>
+            Whenever an absence reduces a course's percentage toward or below its obligatory
+            minimum, Proxy Marker triggers an immediate in-app alert banner (with <strong>Undo</strong>),
+            logs the drop in your Alerts &amp; Watchlist feed, updates the unread badge, and can
+            send Android system notifications with deep links straight to the affected course.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="pill pill-amber">Planning</span>
+          <h3>What-If Simulator &amp; Reminders</h3>
+          <p>
+            Preview how attending or missing upcoming classes will impact any course before you
+            skip. Log or edit past sessions, see exact safe skips remaining or consecutive classes
+            needed to recover, and enable optional daily check-in reminders (5 PM, 6 PM, 8 PM, or 9 PM).
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="pill pill-teal">Guest Mode</span>
+          <h3>Offline-First Local Storage</h3>
+          <p>
+            Use Proxy Marker immediately with no account required. In Guest Mode, all courses,
+            attendance logs, alerts, and preferences stay strictly inside your device's private
+            Room SQLite database (<code>proxy_marker.db</code>) and DataStore preferences.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="pill pill-blue">Cloud Backup</span>
+          <h3>Private Google Drive App Data Backup</h3>
+          <p>
+            Optionally sign in with Google to store a per-account backup
+            (<code>proxy_marker_db.json</code>) in your own hidden Google Drive App Data folder.
+            Includes WhatsApp-style backup stats, live progress, Daily/Weekly/Monthly schedules,
+            Wi-Fi/cellular toggle, and automatic restore prompts.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="google-data">
+      <div class="data-box">
+        <h2>How Proxy Marker Uses Google Account &amp; Drive Data</h2>
+        <p style="color: var(--text-muted); margin-top: 8px;">
+          Google Sign-In is <strong>completely optional</strong>. If you choose to connect a Google
+          account, Proxy Marker requests only minimal, non-sensitive OAuth scopes:
+        </p>
+        <ul>
+          <li>
+            <strong><code>https://www.googleapis.com/auth/drive.appdata</code>:</strong>
+            Reads and writes Proxy Marker's own backup file inside your hidden Google Drive App
+            Data folder only. It cannot view, list, modify, or delete any other files in your Drive.
+          </li>
+          <li>
+            <strong><code>https://www.googleapis.com/auth/userinfo.email</code>:</strong>
+            Identifies your signed-in account and isolates each account's local database from Guest
+            Mode and other accounts.
+          </li>
+          <li>
+            <strong><code>https://www.googleapis.com/auth/userinfo.profile</code>:</strong>
+            Displays your account name inside the app's Account &amp; Backup settings.
+          </li>
+        </ul>
+        <p style="color: var(--text-muted); margin-top: 14px;">
+          Proxy Marker does <strong>not</strong> operate any developer-hosted backend servers, does
+          <strong>not</strong> display ads, and does <strong>not</strong> sell or share your data
+          with third parties. Read our full <a href="privacy.html">Privacy Policy</a> and
+          <a href="terms.html">Terms of Service</a> for complete details.
+        </p>
+
+        <div class="meta-grid">
+          <div class="meta-item">
+            <strong>Application Name</strong>
+            Proxy Marker
+          </div>
+          <div class="meta-item">
+            <strong>Android Package ID</strong>
+            <code>com.proxymarker.app</code>
+          </div>
+          <div class="meta-item">
+            <strong>Platform</strong>
+            Android 8.0+ (API 26+)
+          </div>
+          <div class="meta-item">
+            <strong>Support Contact</strong>
+            <a href="mailto:codercbr@gmail.com">codercbr@gmail.com</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>&copy; 2026 Proxy Marker &bull; Developed by soumyajeetsonu</span>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="https://github.com/soumyajeetsonu" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
